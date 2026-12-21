@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tio Pratama Agung — Senior QA Engineer</title>
+  <title>Tio Pratama Agung - Senior QA Engineer</title>
   <meta name="description" content="Senior QA Engineer with 9+ years of experience in manual, automation, and API testing across e-commerce, fintech, logistics, agritech, and F&B.">
-  <meta property="og:title" content="Tio Pratama Agung — Senior QA Engineer">
+  <meta property="og:title" content="Tio Pratama Agung - Senior QA Engineer">
   <meta property="og:description" content="Career pipeline: 9+ years, 6 jobs, all checks passed.">
   <meta property="og:image" content="assets/tio.jpg">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%2316a34a'/><path d='M30 52l13 13 27-29' stroke='white' stroke-width='10' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
@@ -67,6 +67,7 @@
     .si { width: 18px; height: 18px; border-radius: 50%; flex: none; display: inline-grid; place-items: center; position: relative; }
     .si.queued { border: 2px dashed var(--queued); }
     .si.running { border: 2px solid var(--run-soft); border-top-color: var(--run); animation: spin .8s linear infinite; }
+    .si.current { width: 12px; height: 12px; margin: 3px; background: var(--pass); animation: pulse 1.8s infinite; }
     .si.passed { background: var(--pass); animation: pop .35s cubic-bezier(.3,1.6,.5,1); }
     .si.passed::after { content: ""; width: 5px; height: 9px; border: solid #fff; border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg); }
     [data-theme="dark"] .si.passed::after { border-color: #0b100e; }
@@ -149,7 +150,7 @@
     .pipeline svg.edges { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
     .edge { fill: none; stroke: var(--line); stroke-width: 2; transition: stroke-dashoffset .5s ease, stroke .3s; }
     .edge.drawn { stroke: color-mix(in srgb, var(--pass) 60%, var(--line)); }
-    .edge.live.drawn { stroke: var(--run); stroke-dasharray: 5 6 !important; animation: march .9s linear infinite; }
+    .edge.live.drawn { stroke: var(--pass); stroke-dasharray: 5 6 !important; animation: march .9s linear infinite; }
     @keyframes march { to { stroke-dashoffset: -11; } }
     .stage { display: flex; flex-direction: column; gap: 12px; position: relative; z-index: 1; }
     .stage-name { font-size: .74rem; color: var(--muted); text-transform: lowercase; height: 18px; }
@@ -207,13 +208,13 @@
     .deploy h2 { font-size: 1.5rem; margin-bottom: 4px; }
     .deploy p { color: var(--muted); }
     .deploy .cta { margin-top: 18px; }
-    .artifact { display: flex; align-items: center; gap: 14px; padding: 16px 24px; border-top: 1px solid var(--line); background: var(--surface2); }
-    .artifact .file { width: 38px; height: 44px; border-radius: 6px; background: var(--surface); border: 1px solid var(--line);
-      display: grid; place-items: center; font-size: .62rem; font-weight: 700; color: #dc2626; flex: none; }
-    .artifact div { flex: 1; min-width: 0; }
-    .artifact b { display: block; font-size: .92rem; }
-    .artifact small { color: var(--muted); font-size: .78rem; }
 
+    .mailline { margin-top: 16px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: .85rem; color: var(--muted); }
+    .mailline b { color: var(--text); font-weight: 500; }
+    .copy-btn { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 8px; cursor: pointer;
+      border: 1px solid var(--line); background: var(--surface2); font-size: .78rem; transition: border-color .2s, color .2s; }
+    .copy-btn:hover { border-color: var(--pass); }
+    .copy-btn.done { color: var(--pass); border-color: var(--pass); }
     footer { color: var(--muted); font-size: .82rem; padding: 0 0 40px; }
     footer .wrap > div { border-top: 1px solid var(--line); padding-top: 22px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 
@@ -276,10 +277,10 @@
         </div>
         <p class="run-meta mono reveal d1">Pipeline <b>#9</b> · triggered by <b>9+ years of experience</b> on <b>main</b></p>
         <h1 class="reveal d1" data-testid="name">Tio Pratama Agung</h1>
-        <p class="commit mono reveal d2"><span class="tag">feat</span><span>break things before users do —</span><span class="role">Senior QA Engineer</span></p>
+        <p class="commit mono reveal d2"><span class="tag">feat</span><span>break things before users do -</span><span class="role">Senior QA Engineer</span></p>
         <p class="intro reveal d2" data-testid="intro">
-          Hi, I'm Tio — a QA engineer who's spent 9+ years breaking things before users do, across e-commerce, fintech, logistics, agritech, and F&amp;B.
-          I build automation for web, mobile, and API, and mentor teams to treat quality as everyone's job.
+          Hi, I'm Tio, a QA engineer who's spent 9+ years breaking things before users do, across e-commerce, fintech, logistics, agritech, and F&amp;B.
+          I build automation for web, mobile, and API, create bots that take repetitive tasks off the team's plate, and mentor teams to treat quality as everyone's job.
         </p>
         <div class="cta reveal d3">
           <a class="btn primary" href="assets/Tio-Pratama-Agung-CV.pdf" download data-testid="download-cv">
@@ -305,7 +306,7 @@
       <div><small>Status</small><b><span class="si passed" aria-hidden="true"></span>Passed</b></div>
       <div><small>Total duration</small><b class="mono"><span><span data-count="9">9</span>+ yrs</span></b></div>
       <div><small>Jobs</small><b><span data-count="6">6</span>&nbsp;<span style="font-weight:400;color:var(--muted);font-size:1rem">across 5 industries</span></b></div>
-      <div><small>Artifacts</small><a href="assets/Tio-Pratama-Agung-CV.pdf" download><b class="mono" style="font-size:1.1rem">CV.pdf ↓</b></a></div>
+      <div><small>Currently at</small><b><span class="si current" aria-hidden="true"></span>Ideku</b></div>
     </div>
 
     <section id="experience" data-testid="experience">
@@ -322,12 +323,12 @@
         <div class="pipeline" id="pipeline">
           <div class="stage" data-stage="0">
             <div class="stage-name mono">foundation</div>
-            <button class="node" data-job="dam" aria-controls="job-dam" aria-pressed="false"><span class="si passed"></span><div><div class="nm">Digital Artha Media</div><div class="yr mono">2015 – 2018</div></div></button>
+            <button class="node" data-job="dam" aria-controls="job-dam" aria-pressed="false"><span class="si passed"></span><div><div class="nm">Digital Artha Media</div><div class="yr mono">2015 - 2018</div></div></button>
           </div>
           <div class="stage" data-stage="1">
             <div class="stage-name mono">scale</div>
-            <button class="node" data-job="bukalapak" aria-controls="job-bukalapak" aria-pressed="false"><span class="si passed"></span><div><div class="nm">Bukalapak</div><div class="yr mono">2019 – 2023</div></div></button>
-            <button class="node" data-job="ruparupa" aria-controls="job-ruparupa" aria-pressed="false"><span class="si passed"></span><div><div class="nm">RupaRupa</div><div class="yr mono">2023 – 2024</div></div></button>
+            <button class="node" data-job="bukalapak" aria-controls="job-bukalapak" aria-pressed="false"><span class="si passed"></span><div><div class="nm">Bukalapak</div><div class="yr mono">2019 - 2023</div></div></button>
+            <button class="node" data-job="ruparupa" aria-controls="job-ruparupa" aria-pressed="false"><span class="si passed"></span><div><div class="nm">RupaRupa</div><div class="yr mono">2023 - 2024</div></div></button>
           </div>
           <div class="stage" data-stage="2">
             <div class="stage-name mono">automate</div>
@@ -335,28 +336,29 @@
           </div>
           <div class="stage" data-stage="3">
             <div class="stage-name mono">lead</div>
-            <button class="node" data-job="koltiva" aria-controls="job-koltiva" aria-pressed="false"><span class="si passed"></span><div><div class="nm">Koltiva</div><div class="yr mono">2024 – 2025</div></div></button>
+            <button class="node" data-job="koltiva" aria-controls="job-koltiva" aria-pressed="false"><span class="si passed"></span><div><div class="nm">Koltiva</div><div class="yr mono">2024 - 2025</div></div></button>
           </div>
           <div class="stage" data-stage="4">
             <div class="stage-name mono">current</div>
-            <button class="node" data-job="ideku" aria-controls="job-ideku" aria-pressed="true"><span class="si running"></span><div><div class="nm">Ideku</div><div class="yr mono">2026 – now</div></div></button>
+            <button class="node" data-job="ideku" aria-controls="job-ideku" aria-pressed="true"><span class="si current"></span><div><div class="nm">Ideku</div><div class="yr mono">2026 - now</div></div></button>
           </div>
         </div>
 
         <div class="logs" id="logs">
           <article class="job" id="job-ideku">
-            <div class="job-head"><span class="si running"></span><div><h3>Senior QA Engineer</h3><div class="company">Ideku · F&amp;B</div></div><span class="period mono">Feb 2026 — Present</span></div>
+            <div class="job-head"><span class="si current"></span><div><h3>Senior QA Engineer</h3><div class="company">Ideku · F&amp;B</div></div><span class="period mono">Feb 2026 - Present</span></div>
             <ol class="log-body mono">
               <li><span class="cmd">$ run-job ideku --role "Senior QA Engineer"</span></li>
               <li><span class="ok">✓</span><span>Built scalable automation frameworks with WebdriverIO across web, mobile web, and API</span></li>
               <li><span class="ok">✓</span><span>Tested a multi-merchant ordering and loyalty platform; maintained regression suites that raise release confidence</span></li>
               <li><span class="ok">✓</span><span>Collaborated in English with engineering teams in Indonesia and Taiwan</span></li>
               <li><span class="ok">✓</span><span>Investigated incidents and root causes using Kibana logs</span></li>
-              <li><span class="wip">● Job in progress — currently here</span></li>
+              <li><span class="ok">✓</span><span>Increased team productivity by building bots that automate repetitive tasks</span></li>
+              <li><span class="done">● Currently working here</span></li>
             </ol>
           </article>
           <article class="job" id="job-koltiva">
-            <div class="job-head"><span class="si passed"></span><div><h3>Software QA Lead</h3><div class="company">Koltiva · Agritech</div></div><span class="period mono">Oct 2024 — Oct 2025</span></div>
+            <div class="job-head"><span class="si passed"></span><div><h3>Software QA Lead</h3><div class="company">Koltiva · Agritech</div></div><span class="period mono">Oct 2024 - Oct 2025</span></div>
             <ol class="log-body mono">
               <li><span class="cmd">$ run-job koltiva --role "Software QA Lead"</span></li>
               <li><span class="ok">✓</span><span>Led the QA team across multiple modules and features</span></li>
@@ -367,7 +369,7 @@
             </ol>
           </article>
           <article class="job" id="job-ilcs">
-            <div class="job-head"><span class="si passed"></span><div><h3>Senior QA Engineer</h3><div class="company">Integrasi Logistik Cipta Solusi · Logistics</div></div><span class="period mono">May 2024 — Oct 2024</span></div>
+            <div class="job-head"><span class="si passed"></span><div><h3>Senior QA Engineer</h3><div class="company">Integrasi Logistik Cipta Solusi · Logistics</div></div><span class="period mono">May 2024 - Oct 2024</span></div>
             <ol class="log-body mono">
               <li><span class="cmd">$ run-job ilcs --role "Senior QA Engineer"</span></li>
               <li><span class="ok">✓</span><span>Built a Playwright automation framework for regression testing</span></li>
@@ -377,7 +379,7 @@
             </ol>
           </article>
           <article class="job" id="job-ruparupa">
-            <div class="job-head"><span class="si passed"></span><div><h3>QA Engineer</h3><div class="company">RupaRupa · E-commerce</div></div><span class="period mono">Oct 2023 — Apr 2024</span></div>
+            <div class="job-head"><span class="si passed"></span><div><h3>QA Engineer</h3><div class="company">RupaRupa · E-commerce</div></div><span class="period mono">Oct 2023 - Apr 2024</span></div>
             <ol class="log-body mono">
               <li><span class="cmd">$ run-job ruparupa --role "QA Engineer"</span></li>
               <li><span class="ok">✓</span><span>Built automation scripts with WebdriverIO and Postman</span></li>
@@ -387,7 +389,7 @@
             </ol>
           </article>
           <article class="job" id="job-bukalapak">
-            <div class="job-head"><span class="si passed"></span><div><h3>Test Engineer</h3><div class="company">Bukalapak · E-commerce</div></div><span class="period mono">Sep 2019 — Aug 2023</span></div>
+            <div class="job-head"><span class="si passed"></span><div><h3>Test Engineer</h3><div class="company">Bukalapak · E-commerce</div></div><span class="period mono">Sep 2019 - Aug 2023</span></div>
             <ol class="log-body mono">
               <li><span class="cmd">$ run-job bukalapak --role "Test Engineer"</span></li>
               <li><span class="ok">✓</span><span>Manual and automation testing with Appium, Ruby (Capybara), and API tests</span></li>
@@ -398,7 +400,7 @@
             </ol>
           </article>
           <article class="job" id="job-dam">
-            <div class="job-head"><span class="si passed"></span><div><h3>Quality Assurance</h3><div class="company">PT Digital Artha Media · Fintech</div></div><span class="period mono">Nov 2015 — Mar 2018</span></div>
+            <div class="job-head"><span class="si passed"></span><div><h3>Quality Assurance</h3><div class="company">PT Digital Artha Media · Fintech</div></div><span class="period mono">Nov 2015 - Mar 2018</span></div>
             <ol class="log-body mono">
               <li><span class="cmd">$ run-job digital-artha-media --role "Quality Assurance"</span></li>
               <li><span class="ok">✓</span><span>Supported SIT and UAT for financial systems</span></li>
@@ -444,7 +446,7 @@
             <h2>Ready to deploy Tio to your team?</h2>
             <p>Looking for someone to strengthen your QA or build your test automation? Approve the deployment and let's talk.</p>
             <div class="cta">
-              <a class="btn primary" href="mailto:tioagung92@gmail.com" data-testid="email">
+              <a class="btn primary" href="mailto:tioagung92@gmail.com?subject=Hi%20Tio%20-%20let%27s%20talk" data-testid="email">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
                 Approve &amp; email
               </a>
@@ -457,12 +459,14 @@
                 GitHub
               </a>
             </div>
+            <div class="mailline mono">
+              <span>or email me at <b id="emailText">tioagung92@gmail.com</b></span>
+              <button class="copy-btn" id="copyEmail" data-testid="copy-email" aria-label="Copy email address">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg>
+                <span id="copyLabel">Copy</span>
+              </button>
+            </div>
           </div>
-        </div>
-        <div class="artifact">
-          <span class="file mono">PDF</span>
-          <div><b class="mono">Tio-Pratama-Agung-CV.pdf</b><small class="mono">artifact · ~180 KB</small></div>
-          <a class="btn" href="assets/Tio-Pratama-Agung-CV.pdf" download>Download</a>
         </div>
       </div>
     </section>
@@ -494,6 +498,26 @@
         try { localStorage.setItem('theme', next); } catch (e) {}
       });
       $('#year').textContent = new Date().getFullYear();
+
+      /* Copy email */
+      var copyBtn = $('#copyEmail');
+      copyBtn.addEventListener('click', function () {
+        var email = $('#emailText').textContent;
+        function ok() {
+          $('#copyLabel').textContent = 'Copied!';
+          copyBtn.classList.add('done');
+          setTimeout(function () { $('#copyLabel').textContent = 'Copy'; copyBtn.classList.remove('done'); }, 1800);
+        }
+        function fallback() {
+          var ta = document.createElement('textarea');
+          ta.value = email; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta); ok();
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(email).then(ok, fallback);
+        else fallback();
+      });
 
       /* Run status: running -> passed */
       function setPassed() {
@@ -599,7 +623,7 @@
           $$('.node .si', st).forEach(function (si) {
             var last = si.parentNode.dataset.job === 'ideku';
             setTimeout(function () { si.className = 'si running'; }, t);
-            if (!last) setTimeout(function () { si.className = 'si passed'; }, t + 550);
+            setTimeout(function () { si.className = last ? 'si current' : 'si passed'; }, t + 550);
           });
           if (s < stages.length - 1) setTimeout(function () { drawStage(s); }, t + 550);
         });
