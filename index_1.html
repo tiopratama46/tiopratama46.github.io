@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tio Pratama Agung - Senior QA Engineer</title>
+  <meta name="description" content="Senior QA Engineer with 9+ years of experience in manual, automation, and API testing across e-commerce, fintech, logistics, agritech, and F&B.">
+  <meta property="og:title" content="Tio Pratama Agung - Senior QA Engineer">
+  <meta property="og:description" content="Career pipeline: 9+ years, 6 jobs, all checks passed.">
+  <meta property="og:image" content="assets/tio.jpg">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%2316a34a'/><path d='M30 52l13 13 27-29' stroke='white' stroke-width='10' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #e8efe4;
+      --surface: #f8faf6;
+      --surface2: #eef3ea;
+      --line: #d3dccb;
+      --text: #17220f;
+      --muted: #5b6a52;
+      --pass: #15803d;
+      --pass-soft: #d5ecd0;
+      --run: #b45309;
+      --run-soft: #fdf0d5;
+      --queued: #9aa893;
+      --accent: #0e7490;
+      --log-bg: #0f1613;
+      --log-text: #cfd9d3;
+      --shadow: 0 1px 2px rgba(30,60,20,.05), 0 8px 28px rgba(30,60,20,.08);
+      --dots: rgba(30,60,20,.10);
+    }
+    [data-theme="dark"] {
+      --bg: #111815;
+      --surface: #18211d;
+      --surface2: #1e2924;
+      --line: #2a3731;
+      --text: #e6eee9;
+      --muted: #94a39b;
+      --pass: #4ade80;
+      --pass-soft: #163b26;
+      --run: #fbbf24;
+      --run-soft: #3d2f0d;
+      --queued: #5c6a63;
+      --accent: #22d3ee;
+      --log-bg: #0b100e;
+      --shadow: none;
+      --dots: rgba(255,255,255,.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.6;
+      background-image: radial-gradient(var(--dots) 1px, transparent 1px);
+      background-size: 22px 22px;
+      transition: background-color .3s, color .3s;
+    }
+    a { color: inherit; }
+    button { font: inherit; color: inherit; }
+    .mono { font-family: "Geist Mono", ui-monospace, monospace; }
+    .wrap { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
+
+    /* Status icons */
+    .si { width: 18px; height: 18px; border-radius: 50%; flex: none; display: inline-grid; place-items: center; position: relative; }
+    .si.queued { border: 2px dashed var(--queued); }
+    .si.running { border: 2px solid var(--run-soft); border-top-color: var(--run); animation: spin .8s linear infinite; }
+    .si.current { width: 12px; height: 12px; margin: 3px; background: var(--pass); animation: pulse 1.8s infinite; }
+    .si.passed { background: var(--pass); animation: pop .35s cubic-bezier(.3,1.6,.5,1); }
+    .si.passed::after { content: ""; width: 5px; height: 9px; border: solid #fff; border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg); }
+    [data-theme="dark"] .si.passed::after { border-color: #0b100e; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes pop { from { transform: scale(.3); } }
+
+    /* Top bar */
+    .topbar { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+    .topbar .wrap { display: flex; align-items: center; justify-content: space-between; height: 58px; gap: 16px; }
+    .crumb { display: flex; align-items: center; gap: 8px; text-decoration: none; font-size: .95rem; white-space: nowrap; }
+    .crumb .repo-ic { width: 26px; height: 26px; border-radius: 7px; background: var(--pass); display: grid; place-items: center; }
+    .crumb b { font-weight: 600; }
+    .crumb span { color: var(--muted); }
+    .tabs { display: flex; align-items: center; gap: 4px; }
+    .tabs a { text-decoration: none; font-size: .88rem; color: var(--muted); padding: 6px 12px; border-radius: 8px; transition: background .2s, color .2s; }
+    .tabs a:hover { background: var(--surface2); color: var(--text); }
+    .theme-btn { margin-left: 6px; border: 1px solid var(--line); background: var(--surface); width: 34px; height: 34px;
+      border-radius: 9px; cursor: pointer; display: grid; place-items: center; }
+    .theme-btn .i-sun { display: none; }
+    [data-theme="dark"] .theme-btn .i-sun { display: block; }
+    [data-theme="dark"] .theme-btn .i-moon { display: none; }
+
+    /* Hero / run header */
+    .run { display: grid; grid-template-columns: 1fr 300px; gap: 40px; align-items: center; padding: 56px 0 28px; }
+    .run-status { display: inline-flex; align-items: center; gap: 9px; font-size: .85rem; font-weight: 500;
+      padding: 6px 14px 6px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); margin-bottom: 20px;
+      transition: background .4s, border-color .4s, color .4s; }
+    .run-status[data-state="running"] { color: var(--run); border-color: color-mix(in srgb, var(--run) 35%, var(--line)); }
+    .run-status[data-state="passed"] { color: var(--pass); background: var(--pass-soft); border-color: transparent; }
+    .run-meta { color: var(--muted); font-size: .85rem; margin-bottom: 10px; }
+    .run-meta b { color: var(--text); font-weight: 500; }
+    h1 { font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.02; letter-spacing: -.045em; font-weight: 800; }
+    .commit { margin: 16px 0 14px; font-size: .95rem; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+    .commit .tag { color: var(--pass); background: var(--pass-soft); padding: 2px 8px; border-radius: 6px; font-size: .82rem; }
+    .commit .role { font-weight: 600; }
+    .intro { color: var(--muted); font-size: 1.06rem; max-width: 560px; }
+    .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 10px; font-weight: 600; font-size: .93rem;
+      text-decoration: none; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow); cursor: pointer;
+      transition: transform .18s, border-color .18s, box-shadow .18s; }
+    .btn:hover { transform: translateY(-2px); border-color: var(--pass); }
+    .btn.primary { background: var(--pass); border-color: var(--pass); color: #fff; }
+    [data-theme="dark"] .btn.primary { color: #0b100e; }
+    .btn.primary:hover { box-shadow: 0 8px 24px color-mix(in srgb, var(--pass) 35%, transparent); }
+    .btn svg { width: 17px; height: 17px; }
+
+    .author { padding: 18px; }
+    .author img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; display: block; }
+    .author dl { margin-top: 14px; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: .8rem; }
+    .author dt { color: var(--muted); }
+    .author dd { text-align: right; }
+    .author dd .live { display: inline-flex; align-items: center; gap: 6px; color: var(--pass); }
+    .author dd .live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--pass); animation: pulse 1.8s infinite; }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--pass) 55%, transparent); } 100% { box-shadow: 0 0 0 8px transparent; } }
+
+    /* Summary row */
+    .summary { display: grid; grid-template-columns: repeat(4, 1fr); margin: 8px 0 64px; overflow: hidden; }
+    .summary > div { padding: 18px 22px; border-right: 1px solid var(--line); }
+    .summary > div:last-child { border-right: 0; }
+    .summary small { color: var(--muted); font-size: .8rem; display: block; }
+    .summary b { font-size: 1.45rem; letter-spacing: -.02em; display: flex; align-items: center; gap: 8px; margin-top: 2px; }
+    .summary a { text-decoration: none; }
+    .summary a:hover b { color: var(--pass); }
+
+    /* Sections */
+    section { margin-bottom: 80px; scroll-margin-top: 76px; }
+    .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
+    h2 { font-size: 1.6rem; letter-spacing: -.03em; }
+    .sec-head p { color: var(--muted); font-size: .88rem; }
+
+    /* Pipeline graph */
+    .pipe-card { padding: 0; overflow: hidden; }
+    .pipe-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 18px;
+      border-bottom: 1px solid var(--line); background: var(--surface2); font-size: .82rem; color: var(--muted); flex-wrap: wrap; }
+    .pipe-bar .left { display: flex; align-items: center; gap: 10px; }
+    .link-btn { background: none; border: 0; color: var(--accent); cursor: pointer; font-size: .82rem; }
+    .link-btn:hover { text-decoration: underline; }
+    .pipeline { position: relative; display: flex; gap: 30px; padding: 26px 22px 30px; overflow-x: auto; }
+    .pipeline svg.edges { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
+    .edge { fill: none; stroke: var(--line); stroke-width: 2; transition: stroke-dashoffset .5s ease, stroke .3s; }
+    .edge.drawn { stroke: color-mix(in srgb, var(--pass) 60%, var(--line)); }
+    .edge.live.drawn { stroke: var(--pass); stroke-dasharray: 5 6 !important; animation: march .9s linear infinite; }
+    @keyframes march { to { stroke-dashoffset: -11; } }
+    .stage { display: flex; flex-direction: column; gap: 12px; position: relative; z-index: 1; }
+    .stage-name { font-size: .74rem; color: var(--muted); text-transform: lowercase; height: 18px; }
+    .node { width: 168px; min-height: 58px; display: flex; align-items: center; gap: 10px; text-align: left; padding: 9px 14px 9px 12px; cursor: pointer;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow);
+      transition: border-color .2s, transform .2s, box-shadow .2s; }
+    .node:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--pass) 50%, var(--line)); }
+    .node[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
+    .node .nm { font-size: .85rem; font-weight: 600; line-height: 1.2; }
+    .node .yr { font-size: .72rem; color: var(--muted); }
+    .node > div { min-width: 0; }
+
+    /* Job logs */
+    .logs { border-top: 1px solid var(--line); }
+    .logs.all .job { display: block; }
+    .logs.all .job + .job { border-top: 1px solid var(--line); }
+    .job[hidden] { display: none; }
+    .job-head { display: flex; align-items: center; gap: 12px; padding: 16px 20px; flex-wrap: wrap; }
+    .job-head h3 { font-size: 1.05rem; line-height: 1.3; }
+    .job-head .company { color: var(--accent); font-size: .88rem; font-weight: 500; }
+    .job-head .period { margin-left: auto; color: var(--muted); font-size: .78rem; white-space: nowrap; }
+    .log-body { list-style: none; background: var(--log-bg); color: var(--log-text); font-size: .82rem; padding: 14px 0; counter-reset: ln; }
+    .log-body li { display: flex; gap: 14px; padding: 2px 20px; line-height: 1.65; }
+    .log-body li::before { counter-increment: ln; content: counter(ln); color: #4b5a53; min-width: 18px; text-align: right; flex: none; user-select: none; }
+    .log-body li:hover { background: rgba(255,255,255,.04); }
+    .log-body .ok { color: #4ade80; flex: none; }
+    .log-body .cmd { color: #7d8d86; }
+    .log-body .done { color: #4ade80; font-weight: 600; }
+    .log-body .wip { color: #fbbf24; font-weight: 600; }
+    .job.play .log-body li { opacity: 0; animation: line .35s forwards; animation-delay: calc(var(--i) * 110ms); }
+    @keyframes line { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
+
+    /* Matrix (skills) */
+    .steps { overflow: hidden; }
+    .step + .step { border-top: 1px solid var(--line); }
+    .step summary { list-style: none; display: flex; align-items: center; gap: 12px; padding: 15px 20px; cursor: pointer; font-weight: 600; font-size: .97rem; }
+    .step summary::-webkit-details-marker { display: none; }
+    .step summary:hover { background: var(--surface2); }
+    .chev { width: 16px; height: 16px; color: var(--muted); transition: transform .2s; flex: none; }
+    .step[open] .chev { transform: rotate(90deg); }
+    .step summary .cnt { margin-left: auto; color: var(--muted); font-size: .78rem; font-weight: 400; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 2px 20px 18px 66px; }
+    .chip { display: inline-flex; align-items: center; gap: 6px; font-size: .84rem; padding: 5px 11px; border-radius: 8px;
+      background: var(--surface2); border: 1px solid var(--line); transition: border-color .2s, transform .2s; }
+    .chip::before { content: "✓"; color: var(--pass); font-size: .75rem; font-weight: 700; }
+    .chip:hover { border-color: var(--pass); transform: translateY(-1px); }
+    .step[open] .chip { animation: chipIn .4s backwards; animation-delay: calc(var(--i, 0) * 40ms); }
+    @keyframes chipIn { from { opacity: 0; transform: translateY(6px); } }
+
+    /* Deploy / contact */
+    .deploy { padding: 0; overflow: hidden; }
+    .deploy-top { display: flex; gap: 16px; align-items: flex-start; padding: 24px; }
+    .deploy-ic { width: 44px; height: 44px; border-radius: 12px; background: var(--run-soft); color: var(--run); display: grid; place-items: center; flex: none; }
+    .deploy-ic svg { width: 22px; height: 22px; }
+    .deploy h2 { font-size: 1.5rem; margin-bottom: 4px; }
+    .deploy p { color: var(--muted); }
+    .deploy .cta { margin-top: 18px; }
+
+    .mailline { margin-top: 16px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: .85rem; color: var(--muted); }
+    .mailline b { color: var(--text); font-weight: 500; }
+    .copy-btn { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 8px; cursor: pointer;
+      border: 1px solid var(--line); background: var(--surface2); font-size: .78rem; transition: border-color .2s, color .2s; }
+    .copy-btn:hover { border-color: var(--pass); }
+    .copy-btn.done { color: var(--pass); border-color: var(--pass); }
+    footer { color: var(--muted); font-size: .82rem; padding: 0 0 40px; }
+    footer .wrap > div { border-top: 1px solid var(--line); padding-top: 22px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
+    .reveal.in { opacity: 1; transform: none; }
+    .d1 { transition-delay: .08s; } .d2 { transition-delay: .16s; } .d3 { transition-delay: .24s; }
+
+    @media (max-width: 860px) {
+      .tabs a { display: none; }
+      .run { grid-template-columns: 1fr; padding-top: 32px; gap: 28px; }
+      .author { order: -1; display: flex; gap: 16px; align-items: center; }
+      .author img { width: 120px; height: 120px; flex: none; }
+      .author dl { margin-top: 0; flex: 1; }
+      .summary { grid-template-columns: repeat(2, 1fr); }
+      .summary > div:nth-child(2) { border-right: 0; }
+      .summary > div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+      .pipeline { flex-direction: column; gap: 26px; overflow: visible; }
+      .stage { flex-direction: row; flex-wrap: wrap; gap: 10px; }
+      .stage-name { width: 100%; height: auto; }
+      .node { width: calc(50% - 5px); min-width: 0; }
+      .job-head .period { margin-left: 0; width: 100%; }
+      .chips { padding-left: 20px; }
+    }
+    @media (max-width: 420px) {
+      .author img { width: 96px; height: 96px; }
+      .author dl { font-size: .74rem; gap: 4px 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+      .job.play .log-body li { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="crumb mono" href="#top">
+        <span class="repo-ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <span>tiopratama46 /</span><b>career</b>
+      </a>
+      <nav class="tabs">
+        <a href="#top">Summary</a>
+        <a href="#experience">Pipeline</a>
+        <a href="#skills">Matrix</a>
+        <a href="#contact">Deploy</a>
+        <button class="theme-btn" id="themeToggle" aria-label="Toggle light/dark mode" data-testid="theme-toggle">
+          <svg class="i-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="top">
+    <div class="run">
+      <div>
+        <div class="run-status mono reveal" id="runStatus" data-state="running" data-testid="status">
+          <span class="si running" id="runIcon"></span><span id="runText">Running pipeline…</span>
+        </div>
+        <p class="run-meta mono reveal d1">Pipeline <b>#9</b> · triggered by <b>9+ years of experience</b> on <b>main</b></p>
+        <h1 class="reveal d1" data-testid="name">Tio Pratama Agung</h1>
+        <p class="commit mono reveal d2"><span class="tag">feat</span><span>break things before users do -</span><span class="role">Senior QA Engineer</span></p>
+        <p class="intro reveal d2" data-testid="intro">
+          Hi, I'm Tio, a QA engineer who's spent 9+ years breaking things before users do, across e-commerce, fintech, logistics, agritech, and F&amp;B.
+          I build automation for web, mobile, and API, create bots that take repetitive tasks off the team's plate, and mentor teams to treat quality as everyone's job.
+        </p>
+        <div class="cta reveal d3">
+          <a class="btn primary" href="assets/Tio-Pratama-Agung-CV.pdf" download data-testid="download-cv">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
+            Download CV
+          </a>
+          <a class="btn" href="#experience">View pipeline</a>
+        </div>
+      </div>
+
+      <aside class="card author reveal d1">
+        <img src="assets/tio.jpg" alt="Photo of Tio Pratama Agung" width="264" height="264" data-testid="photo">
+        <dl class="mono">
+          <dt>author</dt><dd>@tiopratama46</dd>
+          <dt>status</dt><dd><span class="live">open to work</span></dd>
+          <dt>based in</dt><dd>Indonesia</dd>
+          <dt>speaks</dt><dd>ID · EN</dd>
+        </dl>
+      </aside>
+    </div>
+
+    <div class="card summary reveal" aria-label="Pipeline summary">
+      <div><small>Status</small><b><span class="si passed" aria-hidden="true"></span>Passed</b></div>
+      <div><small>Total duration</small><b class="mono"><span><span data-count="9">9</span>+ yrs</span></b></div>
+      <div><small>Jobs</small><b><span data-count="6">6</span>&nbsp;<span style="font-weight:400;color:var(--muted);font-size:1rem">across 5 industries</span></b></div>
+      <div><small>Currently at</small><b><span class="si current" aria-hidden="true"></span>Ideku</b></div>
+    </div>
+
+    <section id="experience" data-testid="experience">
+      <div class="sec-head reveal">
+        <h2>Pipeline</h2>
+        <p class="mono">6 jobs · 5 stages · click a job to view its log</p>
+      </div>
+      <div class="card pipe-card reveal">
+        <div class="pipe-bar mono">
+          <div class="left"><span>career.yml</span><span>·</span><span>2015 → now</span></div>
+          <button class="link-btn mono" id="toggleAll" aria-expanded="false">view all logs</button>
+        </div>
+
+        <div class="pipeline" id="pipeline">
+          <div class="stage" data-stage="0">
+            <div class="stage-name mono">foundation</div>
+            <button class="node" data-job="dam" aria-controls="job-dam" aria-pressed="false"><span class="si passed"></span><div><div class="nm">Digital Artha Media</div><div class="yr mono">2015 - 2018</div></div></button>
+          </div>
+          <div class="stage" data-stage="1">
+            <div class="stage-name mono">scale</div>
+            <button class="node" data-job="bukalapak" aria-controls="job-bukalapak" aria-pressed="false"><span class="si passed"></span><div><div class="nm">Bukalapak</div><div class="yr mono">2019 - 2023</div></div></button>
+            <button class="node" data-job="ruparupa" aria-controls="job-ruparupa" aria-pressed="false"><span class="si passed"></span><div><div class="nm">RupaRupa</div><div class="yr mono">2023 - 2024</div></div></button>
+          </div>
+          <div class="stage" data-stage="2">
+            <div class="stage-name mono">automate</div>
+            <button class="node" data-job="ilcs" aria-controls="job-ilcs" aria-pressed="false" title="Integrasi Logistik Cipta Solusi"><span class="si passed"></span><div><div class="nm">Integrasi Logistik</div><div class="yr mono">2024</div></div></button>
+          </div>
+          <div class="stage" data-stage="3">
+            <div class="stage-name mono">lead</div>
+            <button class="node" data-job="koltiva" aria-controls="job-koltiva" aria-pressed="false"><span class="si passed"></span><div><div class="nm">Koltiva</div><div class="yr mono">2024 - 2025</div></div></button>
+          </div>
+          <div class="stage" data-stage="4">
+            <div class="stage-name mono">current</div>
+            <button class="node" data-job="ideku" aria-controls="job-ideku" aria-pressed="true"><span class="si current"></span><div><div class="nm">Ideku</div><div class="yr mono">2026 - now</div></div></button>
+          </div>
+        </div>
+
+        <div class="logs" id="logs">
+          <article class="job" id="job-ideku">
+            <div class="job-head"><span class="si current"></span><div><h3>Senior QA Engineer</h3><div class="company">Ideku · F&amp;B</div></div><span class="period mono">Feb 2026 - Present</span></div>
+            <ol class="log-body mono">
+              <li><span class="cmd">$ run-job ideku --role "Senior QA Engineer"</span></li>
+              <li><span class="ok">✓</span><span>Built scalable automation frameworks with WebdriverIO across web, mobile web, and API</span></li>
+              <li><span class="ok">✓</span><span>Tested a multi-merchant ordering and loyalty platform; maintained regression suites that raise release confidence</span></li>
+              <li><span class="ok">✓</span><span>Collaborated in English with engineering teams in Indonesia and Taiwan</span></li>
+              <li><span class="ok">✓</span><span>Investigated incidents and root causes using Kibana logs</span></li>
+              <li><span class="ok">✓</span><span>Increased team productivity by building bots that automate repetitive tasks</span></li>
+              <li><span class="done">● Currently working here</span></li>
+            </ol>
+          </article>
+          <article class="job" id="job-koltiva">
+            <div class="job-head"><span class="si passed"></span><div><h3>Software QA Lead</h3><div class="company">Koltiva · Agritech</div></div><span class="period mono">Oct 2024 - Oct 2025</span></div>
+            <ol class="log-body mono">
+              <li><span class="cmd">$ run-job koltiva --role "Software QA Lead"</span></li>
+              <li><span class="ok">✓</span><span>Led the QA team across multiple modules and features</span></li>
+              <li><span class="ok">✓</span><span>Owned regression and release-readiness testing every sprint, plus the QA sign-off process</span></li>
+              <li><span class="ok">✓</span><span>Defined scope and risks with Product &amp; Tech; reviewed test cases for coverage</span></li>
+              <li><span class="ok">✓</span><span>Mentored junior QA engineers</span></li>
+              <li><span class="done">Job succeeded</span></li>
+            </ol>
+          </article>
+          <article class="job" id="job-ilcs">
+            <div class="job-head"><span class="si passed"></span><div><h3>Senior QA Engineer</h3><div class="company">Integrasi Logistik Cipta Solusi · Logistics</div></div><span class="period mono">May 2024 - Oct 2024</span></div>
+            <ol class="log-body mono">
+              <li><span class="cmd">$ run-job ilcs --role "Senior QA Engineer"</span></li>
+              <li><span class="ok">✓</span><span>Built a Playwright automation framework for regression testing</span></li>
+              <li><span class="ok">✓</span><span>Established QA standards and testing procedures</span></li>
+              <li><span class="ok">✓</span><span>Tested web and API systems; delivered weekly QA reports</span></li>
+              <li><span class="done">Job succeeded</span></li>
+            </ol>
+          </article>
+          <article class="job" id="job-ruparupa">
+            <div class="job-head"><span class="si passed"></span><div><h3>QA Engineer</h3><div class="company">RupaRupa · E-commerce</div></div><span class="period mono">Oct 2023 - Apr 2024</span></div>
+            <ol class="log-body mono">
+              <li><span class="cmd">$ run-job ruparupa --role "QA Engineer"</span></li>
+              <li><span class="ok">✓</span><span>Built automation scripts with WebdriverIO and Postman</span></li>
+              <li><span class="ok">✓</span><span>Ran cross-browser and device compatibility testing for web and mobile</span></li>
+              <li><span class="ok">✓</span><span>Managed defects in Jira and supported SIT and UAT</span></li>
+              <li><span class="done">Job succeeded</span></li>
+            </ol>
+          </article>
+          <article class="job" id="job-bukalapak">
+            <div class="job-head"><span class="si passed"></span><div><h3>Test Engineer</h3><div class="company">Bukalapak · E-commerce</div></div><span class="period mono">Sep 2019 - Aug 2023</span></div>
+            <ol class="log-body mono">
+              <li><span class="cmd">$ run-job bukalapak --role "Test Engineer"</span></li>
+              <li><span class="ok">✓</span><span>Manual and automation testing with Appium, Ruby (Capybara), and API tests</span></li>
+              <li><span class="ok">✓</span><span>Wrote BDD test cases in Gherkin; ran regression and smoke testing</span></li>
+              <li><span class="ok">✓</span><span>Validated backend data with MySQL</span></li>
+              <li><span class="ok">✓</span><span>Joined PR reviews and mentored new QA members</span></li>
+              <li><span class="done">Job succeeded</span></li>
+            </ol>
+          </article>
+          <article class="job" id="job-dam">
+            <div class="job-head"><span class="si passed"></span><div><h3>Quality Assurance</h3><div class="company">PT Digital Artha Media · Fintech</div></div><span class="period mono">Nov 2015 - Mar 2018</span></div>
+            <ol class="log-body mono">
+              <li><span class="cmd">$ run-job digital-artha-media --role "Quality Assurance"</span></li>
+              <li><span class="ok">✓</span><span>Supported SIT and UAT for financial systems</span></li>
+              <li><span class="ok">✓</span><span>Wrote test cases from requirements; ran manual testing and defect reporting</span></li>
+              <li><span class="done">Job succeeded</span></li>
+            </ol>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" data-testid="skills">
+      <div class="sec-head reveal">
+        <h2>Test matrix</h2>
+        <p class="mono">strategy: matrix · 4 groups · all checks passing</p>
+      </div>
+      <div class="card steps reveal">
+        <details class="step" open>
+          <summary><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg><span class="si passed"></span>Testing expertise<span class="cnt mono">7 checks</span></summary>
+          <div class="chips"><span class="chip">Automation</span><span class="chip">Manual</span><span class="chip">API</span><span class="chip">Functional</span><span class="chip">Regression</span><span class="chip">Smoke &amp; Sanity</span><span class="chip">SIT &amp; UAT</span></div>
+        </details>
+        <details class="step" open>
+          <summary><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg><span class="si passed"></span>Automation frameworks<span class="cnt mono">5 checks</span></summary>
+          <div class="chips"><span class="chip">Playwright</span><span class="chip">WebdriverIO</span><span class="chip">Appium</span><span class="chip">Capybara</span><span class="chip">Selenium</span></div>
+        </details>
+        <details class="step" open>
+          <summary><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg><span class="si passed"></span>API &amp; test management<span class="cnt mono">5 checks</span></summary>
+          <div class="chips"><span class="chip">Postman</span><span class="chip">Jira</span><span class="chip">Xray</span><span class="chip">TestRail</span><span class="chip">Qase</span></div>
+        </details>
+        <details class="step" open>
+          <summary><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg><span class="si passed"></span>Languages, CI/CD &amp; process<span class="cnt mono">9 checks</span></summary>
+          <div class="chips"><span class="chip">JavaScript</span><span class="chip">Java</span><span class="chip">MySQL</span><span class="chip">Git</span><span class="chip">Jenkins</span><span class="chip">GitLab</span><span class="chip">Agile Scrum</span><span class="chip">BDD (Gherkin)</span><span class="chip">Kibana</span></div>
+        </details>
+      </div>
+    </section>
+
+    <section id="contact" data-testid="contact">
+      <div class="card deploy reveal">
+        <div class="deploy-top">
+          <div class="deploy-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9-.8-.8-2.1-.8-2.9-.1z"/><path d="M12 15l-3-3a22 22 0 012-4A13 13 0 0122 2c0 2.7-.8 7.5-6 11a22 22 0 01-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></svg></div>
+          <div>
+            <p class="mono" style="font-size:.8rem">environment: <b style="color:var(--text)">your-team</b> · waiting for review</p>
+            <h2>Ready to deploy Tio to your team?</h2>
+            <p>Looking for someone to strengthen your QA or build your test automation? Approve the deployment and let's talk.</p>
+            <div class="cta">
+              <a class="btn primary" href="mailto:tioagung92@gmail.com?subject=Hi%20Tio%20-%20let%27s%20talk" data-testid="email">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+                Approve &amp; email
+              </a>
+              <a class="btn" href="https://www.linkedin.com/in/tio-pratama-agung/" target="_blank" rel="noopener" data-testid="linkedin">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+                LinkedIn
+              </a>
+              <a class="btn" href="https://github.com/tiopratama46" target="_blank" rel="noopener" data-testid="github">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0012 .3"/></svg>
+                GitHub
+              </a>
+            </div>
+            <div class="mailline mono">
+              <span>or email me at <b id="emailText">tioagung92@gmail.com</b></span>
+              <button class="copy-btn" id="copyEmail" data-testid="copy-email" aria-label="Copy email address">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg>
+                <span id="copyLabel">Copy</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap mono">
+      <div>
+        <span>© <span id="year">2026</span> Tio Pratama Agung</span>
+        <span><span style="color:var(--pass)">✓</span> this site is tested with Playwright</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var $ = function (s, c) { return (c || document).querySelector(s); };
+      var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+
+      /* Theme (light by default) */
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      root.setAttribute('data-theme', saved || 'light');
+      $('#themeToggle').addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+      });
+      $('#year').textContent = new Date().getFullYear();
+
+      /* Copy email */
+      var copyBtn = $('#copyEmail');
+      copyBtn.addEventListener('click', function () {
+        var email = $('#emailText').textContent;
+        function ok() {
+          $('#copyLabel').textContent = 'Copied!';
+          copyBtn.classList.add('done');
+          setTimeout(function () { $('#copyLabel').textContent = 'Copy'; copyBtn.classList.remove('done'); }, 1800);
+        }
+        function fallback() {
+          var ta = document.createElement('textarea');
+          ta.value = email; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta); ok();
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(email).then(ok, fallback);
+        else fallback();
+      });
+
+      /* Run status: running -> passed */
+      function setPassed() {
+        $('#runStatus').setAttribute('data-state', 'passed');
+        $('#runIcon').className = 'si passed';
+        $('#runText').textContent = 'All checks passed · open to work';
+      }
+      if (reduce) setPassed(); else setTimeout(setPassed, 2600);
+
+      /* Chip stagger index */
+      $$('.chips').forEach(function (c) { $$('.chip', c).forEach(function (ch, i) { ch.style.setProperty('--i', i); }); });
+
+      /* Job logs: show one at a time */
+      var logs = $('#logs');
+      var nodes = $$('.node');
+      function prepLines(job) { $$('.log-body li', job).forEach(function (li, i) { li.style.setProperty('--i', i); }); }
+      $$('.job').forEach(prepLines);
+      function select(id, animate) {
+        nodes.forEach(function (n) { n.setAttribute('aria-pressed', n.dataset.job === id ? 'true' : 'false'); });
+        $$('.job').forEach(function (j) {
+          var on = j.id === 'job-' + id;
+          j.hidden = !on;
+          j.classList.remove('play');
+          if (on && animate && !reduce) { void j.offsetWidth; j.classList.add('play'); }
+        });
+      }
+      select('ideku', false);
+      nodes.forEach(function (n) {
+        n.addEventListener('click', function () {
+          if (logs.classList.contains('all')) toggleAll();
+          select(n.dataset.job, true);
+        });
+      });
+      var allBtn = $('#toggleAll');
+      function toggleAll() {
+        var on = !logs.classList.contains('all');
+        logs.classList.toggle('all', on);
+        allBtn.textContent = on ? 'show one log' : 'view all logs';
+        allBtn.setAttribute('aria-expanded', on ? 'true' : 'false');
+        if (!on) select(($('.node[aria-pressed="true"]') || nodes[nodes.length - 1]).dataset.job, false);
+      }
+      allBtn.addEventListener('click', toggleAll);
+
+      /* Pipeline edges (SVG) */
+      var pipe = $('#pipeline');
+      var stages = $$('.stage', pipe);
+      var NS = 'http://www.w3.org/2000/svg';
+      var svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('class', 'edges');
+      svg.setAttribute('aria-hidden', 'true');
+      pipe.insertBefore(svg, pipe.firstChild);
+      var drawnUpTo = reduce ? 99 : -1;
+      function drawEdges() {
+        while (svg.firstChild) svg.removeChild(svg.firstChild);
+        var pr = pipe.getBoundingClientRect();
+        svg.setAttribute('width', pipe.scrollWidth);
+        svg.setAttribute('height', pipe.scrollHeight);
+        var vertical = getComputedStyle(pipe).flexDirection === 'column';
+        for (var s = 0; s < stages.length - 1; s++) {
+          var from = $$('.node', stages[s]), to = $$('.node', stages[s + 1]);
+          from.forEach(function (a) {
+            to.forEach(function (b) {
+              var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+              var x1, y1, x2, y2, d;
+              var ox = pipe.scrollLeft - pr.left, oy = -pr.top;
+              if (vertical) {
+                x1 = ra.left + ra.width / 2 + ox; y1 = ra.bottom + oy;
+                x2 = rb.left + rb.width / 2 + ox; y2 = rb.top + oy;
+                var my = (y1 + y2) / 2;
+                d = 'M' + x1 + ' ' + y1 + ' C' + x1 + ' ' + my + ' ' + x2 + ' ' + my + ' ' + x2 + ' ' + y2;
+              } else {
+                x1 = ra.right + ox; y1 = ra.top + ra.height / 2 + oy;
+                x2 = rb.left + ox; y2 = rb.top + rb.height / 2 + oy;
+                var mx = (x1 + x2) / 2;
+                d = 'M' + x1 + ' ' + y1 + ' C' + mx + ' ' + y1 + ' ' + mx + ' ' + y2 + ' ' + x2 + ' ' + y2;
+              }
+              var p = document.createElementNS(NS, 'path');
+              p.setAttribute('d', d);
+              p.setAttribute('class', 'edge' + (b.dataset.job === 'ideku' ? ' live' : ''));
+              p.dataset.stage = s;
+              svg.appendChild(p);
+              var len = p.getTotalLength();
+              p.style.strokeDasharray = len;
+              p.style.strokeDashoffset = s <= drawnUpTo ? 0 : len;
+              if (s <= drawnUpTo) p.classList.add('drawn');
+            });
+          });
+        }
+      }
+      function drawStage(s) {
+        drawnUpTo = Math.max(drawnUpTo, s);
+        $$('.edge', svg).forEach(function (p) {
+          if (+p.dataset.stage === s) { p.style.strokeDashoffset = 0; p.classList.add('drawn'); }
+        });
+      }
+
+      /* Run the pipeline animation when it comes into view */
+      var ran = false;
+      function runPipeline() {
+        if (ran) return; ran = true;
+        stages.forEach(function (st, s) {
+          var t = s * 750;
+          $$('.node .si', st).forEach(function (si) {
+            var last = si.parentNode.dataset.job === 'ideku';
+            setTimeout(function () { si.className = 'si running'; }, t);
+            setTimeout(function () { si.className = last ? 'si current' : 'si passed'; }, t + 550);
+          });
+          if (s < stages.length - 1) setTimeout(function () { drawStage(s); }, t + 550);
+        });
+      }
+      if (!reduce) $$('.node .si').forEach(function (si) { si.className = 'si queued'; });
+      drawEdges();
+      window.addEventListener('resize', drawEdges);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawEdges);
+
+      /* Reveal + counters */
+      function countUp(el) {
+        var target = +el.getAttribute('data-count'), start = null;
+        el.textContent = '0';
+        function step(t) {
+          if (start === null) start = t;
+          var p = Math.min((t - start) / 1100, 1);
+          el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+          if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+      if ('IntersectionObserver' in window && !reduce) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            e.target.classList.add('in');
+            $$('[data-count]', e.target).forEach(countUp);
+            if (e.target.classList.contains('pipe-card')) setTimeout(function () { drawEdges(); runPipeline(); }, 350);
+            io.unobserve(e.target);
+          });
+        }, { threshold: 0.15 });
+        $$('.reveal').forEach(function (el) { io.observe(el); });
+      } else {
+        $$('.reveal').forEach(function (el) { el.classList.add('in'); });
+      }
+    })();
+  </script>
+</body>
+</html>
